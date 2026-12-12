@@ -6,10 +6,15 @@
 using namespace std;
 
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
+Colour col;
 
 int main() {
     img.W = 400;
     img.H = 300;
+    col.currentColour[0] = 255;
+    col.currentColour[1] = 255;
+    col.currentColour[2] = 0;
+
 
     int y = 0;
     while (y < img.H) {
@@ -30,7 +35,12 @@ int main() {
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
-
+        if (is_key_pressed('R')) {
+            col.red();   // turns the paint colour red
+        }
+        if (is_key_pressed('G')) {
+            col.grey();   // turns the paint colour grey
+        }
         // is_mouse_left_pressed: true only in the one frame the button goes down
         if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
@@ -50,9 +60,9 @@ int main() {
                     int px = pos.x + dx;
                     int py = pos.y + dy;
                     if (px >= 0 && px < img.W && py >= 0 && py < img.H) {
-                        img.pic[py][px][0] = 255;
-                        img.pic[py][px][1] = 255;
-                        img.pic[py][px][2] = 0;
+                        img.pic[py][px][0] = col.currentColour[0];
+                        img.pic[py][px][1] = col.currentColour[1];
+                        img.pic[py][px][2] = col.currentColour[2];
                     }
                     dx++;
                 }

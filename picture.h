@@ -7,11 +7,25 @@ struct Picture {
     int H;
 };
 
+struct Colour {
+    int currentColour[2];
+    void grey()
+    {
+        currentColour[0] = 128;
+        currentColour[1] = 128;
+        currentColour[2] = 128;
+    }
+    void red()
+    {
+        currentColour[0] = 255;
+        currentColour[1] = 0;
+        currentColour[2] = 0;
+    }
+};
 // Required function names (students choose parameters)
 /*
 
 Must implement the following functions. Use your own judgement for deciding arguments and or return type
-
 stretch
 scale
 crop
@@ -27,8 +41,8 @@ arc
 line
 read_number
 tint
-grey
-red
+grey  DONE
+red   DONE
 
 */
 #endif // PICTURE_H
