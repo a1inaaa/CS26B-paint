@@ -17,6 +17,8 @@ int main() {
     col.currentColour[0] = 255;
     col.currentColour[1] = 255;
     col.currentColour[2] = 0;
+    col.cropping = false;
+    col.cropped = false;
 
 
     int y = 0;
@@ -64,6 +66,13 @@ int main() {
             col.mirror(img);   // turns the paint colour grey
             cout << "Mirrored Image \n"; 
         }
+        if (is_key_pressed('C')) {
+            if(col.cropping == true){col.cropping = false; cout << "Cropping Off \n";}
+            else{
+            col.cropping = true;   // turns the paint colour grey
+            cout << "Cropping ON \n"; 
+            }
+        }
         if (is_key_pressed('B')) {
             img.border();   // turns the paint colour grey
             int y = 0;
@@ -84,11 +93,17 @@ int main() {
             Position pos = get_mouse_pos();
             col.lineStartx = pos.x;
             col.lineStarty = pos.y;
+            col.cropping = true;
             oldImg = img;
+        }
+        if(!is_mouse_left_pressed() && col.cropping == true)
+        {
+            Position pos = get_mouse_pos();
+            col.crop(img,pos.x,pos.y);
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held and linemode is not true
-        if (is_mouse_left_down() && col.lineMode == false) {
+        if (is_mouse_left_down() && col.lineMode == false && col.cropping == false) {
             Position pos = get_mouse_pos();
 
             // 5x5 patch (25 pixels around cursor), clamped to image bounds
@@ -108,12 +123,12 @@ int main() {
                 dy++;
             }
         }
-        if (is_mouse_left_down() && col.lineMode == true) {
+        if (is_mouse_left_down() && col.lineMode == true && col.cropping == false) {
             Position pos = get_mouse_pos();
             img = oldImg;
             col.line(img, col.lineStartx, col.lineStarty,pos.x, pos.y, col);
         }
-        if (is_mouse_left_down() && col.shapeMode == true) {
+        if (is_mouse_left_down() && col.shapeMode == true && col.cropping == false) {
             Position pos = get_mouse_pos();
             img = oldImg;
             if(col.currentshape == 1) col.rectangle(img,pos.x,pos.y,col.scalesize,col);

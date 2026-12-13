@@ -14,13 +14,19 @@ struct Picture {
 };
 
 struct Colour {
-    int currentColour[2];
+    int currentColour[3];
     bool lineMode;
     int lineStartx;
     int lineStarty;
     int scalesize;
     bool shapeMode;
     int currentshape;
+    int cropX;
+    int cropY;
+    int cropW;
+    int cropH;
+    bool cropping;
+    bool cropped;
     void grey()
     {
         currentColour[0] = 128;
@@ -227,6 +233,34 @@ void mirror(Picture& img)
         y++;
     }
 }
+void crop(Picture& img, int endX, int endY)
+{
+    if(lineStartx > endX)
+    {
+        int temp = lineStartx;
+        lineStartx = endX;
+        endX = temp;
+    }
+
+    if(lineStarty > endY)
+    {
+        int temp = lineStarty;
+        lineStarty = endY;
+        endY = temp;
+    }
+
+    if(lineStartx < 0) lineStartx = 0;
+    if(lineStarty < 0) lineStarty = 0;
+    if(endX >= img.W) endX = img.W - 1;
+    if(endY >= img.H) endY = img.H - 1;
+
+    cropX = lineStartx;
+    cropY = lineStarty;
+    cropW = endX - lineStartx + 1;
+    cropH = endY - lineStarty + 1;
+    cropping = false;
+    cropped = true;
+}
     void lineToggle()
     {
         if(lineMode == true){lineMode = false;}
@@ -239,10 +273,10 @@ void mirror(Picture& img)
 Must implement the following functions. Use your own judgement for deciding arguments and or return type
 stretch
 scale  DONE
-crop
+crop  DONE
 border  DONE
 frame
-mirror
+mirror  DONE
 text
 shape  DONE (technically)
 rectangle  DONE
