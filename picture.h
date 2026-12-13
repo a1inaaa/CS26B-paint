@@ -198,6 +198,35 @@ void arc(Picture& img, int centerX, int centerY, int disy, Colour col)
         }
     }
 }
+// math was just called mirroring image
+void mirror(Picture& img)
+{
+    int y = 0;
+
+    while(y < img.H)
+    {
+        int x = 0;
+        while(x < img.W / 2)
+        {
+            int oppositeX = img.W - 1 - x;
+
+            int temp = img.pic[y][x][0];
+            img.pic[y][x][0] = img.pic[y][oppositeX][0];
+            img.pic[y][oppositeX][0] = temp;
+
+            temp = img.pic[y][x][1];
+            img.pic[y][x][1] = img.pic[y][oppositeX][1];
+            img.pic[y][oppositeX][1] = temp;
+
+            temp = img.pic[y][x][2];
+            img.pic[y][x][2] = img.pic[y][oppositeX][2];
+            img.pic[y][oppositeX][2] = temp;
+
+            x++;
+        }
+        y++;
+    }
+}
     void lineToggle()
     {
         if(lineMode == true){lineMode = false;}

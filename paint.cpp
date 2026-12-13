@@ -60,6 +60,10 @@ int main() {
             col.scale();   // turns the paint colour grey
             cout << "Scale: " << col.scalesize << "\n"; 
         }
+        if (is_key_pressed('M')) {
+            col.mirror(img);   // turns the paint colour grey
+            cout << "Mirrored Image \n"; 
+        }
         if (is_key_pressed('B')) {
             img.border();   // turns the paint colour grey
             int y = 0;
