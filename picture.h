@@ -12,8 +12,8 @@ struct Colour {
     bool lineMode;
     int lineStartx;
     int lineStarty;
-    int lineEndx;
-    int lineEndy;
+    bool shapeMode;
+    int currentshape;
     void grey()
     {
         currentColour[0] = 128;
@@ -26,7 +26,11 @@ struct Colour {
         currentColour[1] = 0;
         currentColour[2] = 0;
     }
-
+    void shape()
+    {
+        if(shapeMode == false){shapeMode = true;}
+        else if(shapeMode == true){shapeMode = false;}
+    }
     // Using Bresenhams Line Algorithm to calculate how to draw the line
     void line(Picture& img, int startX, int startY, int endX, int endY, Colour col)
 {
@@ -64,6 +68,29 @@ struct Colour {
             error += dx;
             startY += yDirection;
         }
+    }
+}
+//draw rectangle
+void rectangle(Picture& img, int centerX, int centerY, int disy, Colour col){
+    int y = centerY - disy / 2;
+
+    while (y < centerY + disy / 2)
+    {
+        int x = centerX - disy;
+
+        while (x < centerX + disy)
+        {
+            if (x >= 0 && x < img.W && y >= 0 && y < img.H)
+            {
+                img.pic[y][x][0] = col.currentColour[0];
+                img.pic[y][x][1] = col.currentColour[1];
+                img.pic[y][x][2] = col.currentColour[2];
+            }
+
+            x++;
+        }
+
+        y++;
     }
 }
     void lineToggle()

@@ -46,8 +46,14 @@ int main() {
         if (is_key_pressed('L')) {
             col.lineToggle();   // turns the paint colour grey
         }
+        if (is_key_pressed('P')) {
+            col.currentshape = 1;   // turns the paint colour grey
+        }
+        if (is_key_pressed('K')) {
+            col.shape();   // turns the paint colour grey
+        }
         // is_mouse_left_pressed: true only in the one frame the button goes down
-        if (is_mouse_left_pressed() && col.lineMode == true) {
+        if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
             col.lineStartx = pos.x;
             col.lineStarty = pos.y;
@@ -79,6 +85,11 @@ int main() {
             Position pos = get_mouse_pos();
             img = oldImg;
             col.line(img, col.lineStartx, col.lineStarty,pos.x, pos.y, col);
+        }
+        if (is_mouse_left_down() && col.shapeMode == true && col.currentshape == 1) {
+            Position pos = get_mouse_pos();
+            img = oldImg;
+            col.rectangle(img,pos.x,pos.y,20,col);
         }
     }
 
