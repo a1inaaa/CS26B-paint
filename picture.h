@@ -40,9 +40,9 @@ struct Picture {
             while (x < W) {
                 if (x < 50 || x >= W - 50 ||
                     y < 50 || y >= H - 50) {
-                    pic[y][x][0] = 255;
-                    pic[y][x][1] = 255;
-                    pic[y][x][2] = 255;
+                    pic[y][x][0] = 180;
+                    pic[y][x][1] = 180;
+                    pic[y][x][2] = 180;
                 }
                 x++;
             }
@@ -72,6 +72,7 @@ struct Colour {
     bool cropped;
     bool cropToggle;
     int textSize = 2;
+    int fps = 60;
     void grey()
     {
         currentColour[0] = 128;
@@ -542,6 +543,25 @@ void text(Picture& img)
         i++;
     }
 }
+void read_number()
+{
+    bool isreading = true;
+    string holder;
+    
+    while(isreading)
+    {
+        cout << "Enter New FPS \n";
+        cin >> holder;
+        if(atoi(holder.c_str()) > 0 && atoi(holder.c_str()) <= 120)
+        {
+            fps = atoi(holder.c_str());
+            isreading = false;
+        }
+        else{
+            cout << "Invalid, enter an integer that is between 0 - 120 \n";
+        }
+    }
+}
 
     void lineToggle()
     {
@@ -566,7 +586,7 @@ circle  DONE
 triangle  DONE
 arc  DONE
 line  DONE
-read_number
+read_number DONE
 tint
 grey  DONE
 red   DONE

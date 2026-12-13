@@ -36,13 +36,16 @@ int main() {
 
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
-    while (display(img, 60)) {
+    while (display(img, col.fps)) {
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
         if (is_key_pressed('R')) {
             col.red();   // turns the paint colour red
+        }
+        if (is_key_pressed('D')) {
+            col.read_number();   // turns the paint colour red
         }
         if (is_key_pressed('G')) {
             col.grey();   // turns the paint colour grey
