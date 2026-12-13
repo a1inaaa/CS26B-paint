@@ -60,6 +60,21 @@ int main() {
             col.scale();   // turns the paint colour grey
             cout << "Scale: " << col.scalesize << "\n"; 
         }
+        if (is_key_pressed('B')) {
+            img.border();   // turns the paint colour grey
+            int y = 0;
+            while (y < img.H) {
+                int x = 0;
+            while (x < img.W) {
+                img.pic[y][x][0] = 30;
+                img.pic[y][x][1] = 120;
+                img.pic[y][x][2] = 220;
+                x++;
+            }
+            y++;
+            }
+            cout << "Width: " << img.W << " Height" << img.H << "\n"; 
+        }
         // is_mouse_left_pressed: true only in the one frame the button goes down
         if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();

@@ -5,6 +5,12 @@ struct Picture {
     unsigned char pic[1000][1000][3];
     int W;
     int H;
+    void border()
+    {
+        W += 100;
+        H += 100;
+        if(W > 1000){W = 500; H = 300;}
+    }
 };
 
 struct Colour {
@@ -88,9 +94,12 @@ void rectangle(Picture& img, int centerX, int centerY, int disy, Colour col){
         {
             if (x >= 0 && x < img.W && y >= 0 && y < img.H)
             {
-                img.pic[y][x][0] = col.currentColour[0];
-                img.pic[y][x][1] = col.currentColour[1];
-                img.pic[y][x][2] = col.currentColour[2];
+                if(y == centerY - disy / 2 || y == centerY + disy / 2 - 1 || x == centerX - disy || x == centerX + disy - 1)
+                {
+                    img.pic[y][x][0] = col.currentColour[0];
+                    img.pic[y][x][1] = col.currentColour[1];
+                    img.pic[y][x][2] = col.currentColour[2];
+                }
             }
 
             x++;
@@ -165,14 +174,14 @@ Must implement the following functions. Use your own judgement for deciding argu
 stretch
 scale  DONE
 crop
-border
+border  DONE
 frame
 mirror
 text
 shape  DONE (technically)
 rectangle  DONE
 circle  DONE
-triangle
+triangle  DONE
 arc
 line  DONE
 read_number
