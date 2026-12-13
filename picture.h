@@ -161,6 +161,43 @@ void triangle(Picture& img, int centerX, int centerY, int disy, Colour col)
     line(img, leftX, leftY, rightX, rightY, col);
     line(img, rightX, rightY, topX, topY, col);
 }
+//arc using bresenhams algorithm, just the half of the circle
+void arc(Picture& img, int centerX, int centerY, int disy, Colour col)
+{
+    int x = disy;
+    int y = 0;
+    int error = 3 - 2 * disy;
+
+    while (x >= y)
+    {
+        int px[4] = {centerX+x, centerX-x, centerX+y, centerX-y};
+        int py[4] = {centerY-y, centerY-y, centerY-x, centerY-x};
+
+        int i = 0;
+        while(i < 4)
+        {
+            if(px[i] >= 0 && px[i] < img.W && py[i] >= 0 && py[i] < img.H)
+            {
+                img.pic[py[i]][px[i]][0] = col.currentColour[0];
+                img.pic[py[i]][px[i]][1] = col.currentColour[1];
+                img.pic[py[i]][px[i]][2] = col.currentColour[2];
+            }
+            i++;
+        }
+
+        y++;
+
+        if(error > 0)
+        {
+            x--;
+            error = error + 4 * (y - x) + 10;
+        }
+        else
+        {
+            error = error + 4 * y + 6;
+        }
+    }
+}
     void lineToggle()
     {
         if(lineMode == true){lineMode = false;}
@@ -182,7 +219,7 @@ shape  DONE (technically)
 rectangle  DONE
 circle  DONE
 triangle  DONE
-arc
+arc  DONE
 line  DONE
 read_number
 tint

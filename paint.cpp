@@ -49,7 +49,7 @@ int main() {
         }
         if (is_key_pressed('P')) {
             col.currentshape += 1;
-            if(col.currentshape > 3){ col.currentshape = 1;}
+            if(col.currentshape > 4){ col.currentshape = 1;}
             cout << "Current Shape: " << col.currentshape << "\n"; 
         }
         if (is_key_pressed('K')) {
@@ -115,6 +115,7 @@ int main() {
             if(col.currentshape == 1) col.rectangle(img,pos.x,pos.y,col.scalesize,col);
             if(col.currentshape == 2) col.circle(img,pos.x,pos.y,col.scalesize,col);
             if(col.currentshape == 3) col.triangle(img,pos.x,pos.y,col.scalesize,col);
+            if(col.currentshape == 4) col.arc(img,pos.x,pos.y,col.scalesize,col);
         }
     }
 
