@@ -99,6 +99,43 @@ void rectangle(Picture& img, int centerX, int centerY, int disy, Colour col){
         y++;
     }
 }
+//bresenhams circle algorithm
+void circle(Picture& img, int centerX, int centerY, int disy, Colour col)
+{
+    int x = disy;
+    int y = 0;
+    int error = 3 - 2 * disy;
+
+    while (x >= y)
+    {
+        int px[8] = {centerX+x,centerX-x,centerX+x,centerX-x,centerX+y,centerX-y,centerX+y,centerX-y};
+        int py[8] = {centerY+y,centerY+y,centerY-y,centerY-y,centerY+x,centerY+x,centerY-x,centerY-x};
+
+        int i = 0;
+        while(i < 8)
+        {
+            if(px[i] >= 0 && px[i] < img.W && py[i] >= 0 && py[i] < img.H)
+            {
+                img.pic[py[i]][px[i]][0] = col.currentColour[0];
+                img.pic[py[i]][px[i]][1] = col.currentColour[1];
+                img.pic[py[i]][px[i]][2] = col.currentColour[2];
+            }
+            i++;
+        }
+
+        y++;
+
+        if(error > 0)
+        {
+            x--;
+            error = error + 4 * (y - x) + 10;
+        }
+        else
+        {
+            error = error + 4 * y + 6;
+        }
+    }
+}
     void lineToggle()
     {
         if(lineMode == true){lineMode = false;}

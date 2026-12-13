@@ -48,7 +48,8 @@ int main() {
             col.lineToggle();   // turns the paint colour grey
         }
         if (is_key_pressed('P')) {
-            col.currentshape = 1;   // turns the paint colour grey
+            col.currentshape += 1;
+            if(col.currentshape > 2){ col.currentshape = 1;}
         }
         if (is_key_pressed('K')) {
             col.shape();   // turns the paint colour grey
@@ -91,10 +92,11 @@ int main() {
             img = oldImg;
             col.line(img, col.lineStartx, col.lineStarty,pos.x, pos.y, col);
         }
-        if (is_mouse_left_down() && col.shapeMode == true && col.currentshape == 1) {
+        if (is_mouse_left_down() && col.shapeMode == true) {
             Position pos = get_mouse_pos();
             img = oldImg;
-            col.rectangle(img,pos.x,pos.y,col.scalesize,col);
+            if(col.currentshape == 1) col.rectangle(img,pos.x,pos.y,col.scalesize,col);
+            if(col.currentshape == 2) col.circle(img,pos.x,pos.y,col.scalesize,col);
         }
     }
 
