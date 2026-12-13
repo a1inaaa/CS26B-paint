@@ -136,6 +136,22 @@ void circle(Picture& img, int centerX, int centerY, int disy, Colour col)
         }
     }
 }
+//bresenhams triangle algorithm
+void triangle(Picture& img, int centerX, int centerY, int disy, Colour col)
+{
+    int topX = centerX;
+    int topY = centerY - disy / 2;
+
+    int leftX = centerX - disy;
+    int leftY = centerY + disy / 2;
+
+    int rightX = centerX + disy;
+    int rightY = centerY + disy / 2;
+
+    line(img, topX, topY, leftX, leftY, col);
+    line(img, leftX, leftY, rightX, rightY, col);
+    line(img, rightX, rightY, topX, topY, col);
+}
     void lineToggle()
     {
         if(lineMode == true){lineMode = false;}
@@ -155,7 +171,7 @@ mirror
 text
 shape  DONE (technically)
 rectangle  DONE
-circle
+circle  DONE
 triangle
 arc
 line  DONE
