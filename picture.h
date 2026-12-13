@@ -12,6 +12,7 @@ struct Colour {
     bool lineMode;
     int lineStartx;
     int lineStarty;
+    int scalesize;
     bool shapeMode;
     int currentshape;
     void grey()
@@ -30,6 +31,11 @@ struct Colour {
     {
         if(shapeMode == false){shapeMode = true;}
         else if(shapeMode == true){shapeMode = false;}
+    }
+    void scale()
+    {
+        if(scalesize < 50){scalesize += 10;}
+        else{scalesize = 10;}
     }
     // Using Bresenhams Line Algorithm to calculate how to draw the line
     void line(Picture& img, int startX, int startY, int endX, int endY, Colour col)
@@ -104,14 +110,14 @@ void rectangle(Picture& img, int centerX, int centerY, int disy, Colour col){
 
 Must implement the following functions. Use your own judgement for deciding arguments and or return type
 stretch
-scale
+scale  DONE
 crop
 border
 frame
 mirror
 text
-shape
-rectangle
+shape  DONE (technically)
+rectangle  DONE
 circle
 triangle
 arc

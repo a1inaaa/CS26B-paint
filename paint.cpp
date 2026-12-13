@@ -12,6 +12,7 @@ Picture oldImg;
 int main() {
     img.W = 400;
     img.H = 300;
+    col.scalesize = 10;
     col.lineMode = false;
     col.currentColour[0] = 255;
     col.currentColour[1] = 255;
@@ -52,6 +53,10 @@ int main() {
         if (is_key_pressed('K')) {
             col.shape();   // turns the paint colour grey
         }
+        if (is_key_pressed('=')) {
+            col.scale();   // turns the paint colour grey
+            cout << "Scale: " << col.scalesize << "\n"; 
+        }
         // is_mouse_left_pressed: true only in the one frame the button goes down
         if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
@@ -65,9 +70,9 @@ int main() {
             Position pos = get_mouse_pos();
 
             // 5x5 patch (25 pixels around cursor), clamped to image bounds
-            int dy = -2;
+            int dy = col.scalesize * -1;
             while (dy <= 2) {
-                int dx = -2;
+                int dx = col.scalesize * -1;
                 while (dx <= 2) {
                     int px = pos.x + dx;
                     int py = pos.y + dy;
@@ -89,7 +94,7 @@ int main() {
         if (is_mouse_left_down() && col.shapeMode == true && col.currentshape == 1) {
             Position pos = get_mouse_pos();
             img = oldImg;
-            col.rectangle(img,pos.x,pos.y,20,col);
+            col.rectangle(img,pos.x,pos.y,col.scalesize,col);
         }
     }
 
