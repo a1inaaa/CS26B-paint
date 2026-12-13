@@ -562,6 +562,21 @@ void read_number()
         }
     }
 }
+void tint()
+{
+    if(currentColour[0] += -20 > 0)
+    {
+        currentColour[0] += -20;
+    }
+    if(currentColour[1] += -20 > 0)
+    {
+        currentColour[1] += -20;
+    }
+    if(currentColour[2] += -20 > 0)
+    {
+        currentColour[2] += -20;
+    }
+}
 
     void lineToggle()
     {

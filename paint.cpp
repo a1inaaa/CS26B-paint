@@ -44,6 +44,9 @@ int main() {
         if (is_key_pressed('R')) {
             col.red();   // turns the paint colour red
         }
+        if (is_key_pressed('W')) {
+            col.tint();   // turns the paint colour red
+        }
         if (is_key_pressed('D')) {
             col.read_number();   // turns the paint colour red
         }
