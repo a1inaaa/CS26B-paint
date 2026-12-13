@@ -13,6 +13,47 @@ struct Picture {
         H += 100;
         if(W > 1000){W = 500; H = 300;}
     }
+    void frame()
+    {
+    int oldW = W;
+    int oldH = H;
+
+    if (W + 100 <= 1000 && H + 100 <= 1000) {
+        int y = oldH - 1;
+        while (y >= 0) {
+            int x = oldW - 1;
+            while (x >= 0) {
+                pic[y + 50][x + 50][0] = pic[y][x][0];
+                pic[y + 50][x + 50][1] = pic[y][x][1];
+                pic[y + 50][x + 50][2] = pic[y][x][2];
+                x--;
+            }
+            y--;
+        }
+
+        W += 100;
+        H += 100;
+
+        y = 0;
+        while (y < H) {
+            int x = 0;
+            while (x < W) {
+                if (x < 50 || x >= W - 50 ||
+                    y < 50 || y >= H - 50) {
+                    pic[y][x][0] = 255;
+                    pic[y][x][1] = 255;
+                    pic[y][x][2] = 255;
+                }
+                x++;
+            }
+            y++;
+        }
+    }
+
+    cout << "Width: " << W << " Height: " << H << "\n";
+}
+
+    
 };
 
 struct Colour {
@@ -516,7 +557,7 @@ stretch  DONE
 scale  DONE
 crop  DONE
 border  DONE
-frame
+frame   DONE
 mirror  DONE
 text  DONE
 shape  DONE (technically)

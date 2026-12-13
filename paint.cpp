@@ -98,6 +98,7 @@ int main() {
             }
             cout << "Width: " << img.W << " Height" << img.H << "\n"; 
         }
+        if(is_key_pressed('F')){img.frame();}
         // is_mouse_left_pressed: true only in the one frame the button goes down
         if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
