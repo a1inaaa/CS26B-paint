@@ -30,6 +30,7 @@ struct Colour {
     bool cropping;
     bool cropped;
     bool cropToggle;
+    int textSize = 2;
     void grey()
     {
         currentColour[0] = 128;
@@ -362,10 +363,10 @@ void text(Picture& img)
             continue;
         }
 
-        if(x + 5 > cropX + cropW && x != cropX)
+        if(x + 5 * textSize > cropX + cropW && x != cropX)
         {
             x = cropX;
-            y += 7;
+            y += 6 * textSize;
         }
 
         const char* font[5] = {
@@ -463,27 +464,40 @@ void text(Picture& img)
         }
 
         int row = 0;
-        while(row < 5)
+    while(row < 5)
+    {
+    int col = 0;
+        while(col < 5)
         {
-            int col = 0;
-            while(col < 5)
+            if(font[row][col] == '1')
             {
-                if(font[row][col] == '1')
+            int py = 0;
+                while(py < textSize)
                 {
-                    if(x + col >= 0 && x + col < img.W &&
-                       y + row >= 0 && y + row < img.H)
-                    {
-                        img.pic[y+row][x+col][0] = currentColour[0];
-                        img.pic[y+row][x+col][1] = currentColour[1];
-                        img.pic[y+row][x+col][2] = currentColour[2];
-                    }
-                }
-                col++;
-            }
-            row++;
-        }
+                int px = 0;
+                while(px < textSize)
+                {
+                    int drawX = x + col * textSize + px;
+                    int drawY = y + row * textSize + py;
 
-        x += 6;
+                    if(drawX >= 0 && drawX < img.W &&
+                       drawY >= 0 && drawY < img.H)
+                    {
+                        img.pic[drawY][drawX][0] = currentColour[0];
+                        img.pic[drawY][drawX][1] = currentColour[1];
+                        img.pic[drawY][drawX][2] = currentColour[2];
+                    }
+                    px++;
+                }
+                py++;
+                }
+            }
+        col++;
+        }
+        row++;
+    }
+
+        x += 6 * textSize;
         i++;
     }
 }
@@ -504,7 +518,7 @@ crop  DONE
 border  DONE
 frame
 mirror  DONE
-text
+text  DONE
 shape  DONE (technically)
 rectangle  DONE
 circle  DONE

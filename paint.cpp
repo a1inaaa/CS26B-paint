@@ -60,7 +60,8 @@ int main() {
             cout << "Shape Toggled "<< "\n"; 
         }
         if (is_key_pressed('=')) {
-            col.scale();   // turns the paint colour grey
+            col.scale();
+            col.textSize = col.scalesize;   // turns the paint colour grey
             cout << "Scale: " << col.scalesize << "\n"; 
         }
         if (is_key_pressed('S') && col.cropped == true) {
