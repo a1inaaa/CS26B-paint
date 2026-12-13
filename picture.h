@@ -27,6 +27,7 @@ struct Colour {
     int cropH;
     bool cropping;
     bool cropped;
+    bool cropToggle;
     void grey()
     {
         currentColour[0] = 128;
@@ -261,6 +262,77 @@ void crop(Picture& img, int endX, int endY)
     cropping = false;
     cropped = true;
 }
+
+// uses the variables in cropp to alter the shape selected
+void stretch(Picture& img)
+{
+    int newW = cropW * scalesize / 10;
+    int newH = cropH * scalesize / 20;
+
+    if(newW <= 0 || newH <= 0) return;
+
+    int newX = cropX - (newW - cropW) / 2;
+    int newY = cropY - (newH - cropH) / 2;
+    // was initially just a copy of the img var but memory issues started occurring
+    unsigned char (*temp)[1000][3] = new unsigned char[1000][1000][3];
+
+    int y = 0;
+    while(y < newH)
+    {
+        int x = 0;
+        while(x < newW)
+        {
+            int oldX = x * cropW / newW;
+            int oldY = y * cropH / newH;
+
+            temp[y][x][0] = img.pic[cropY + oldY][cropX + oldX][0];
+            temp[y][x][1] = img.pic[cropY + oldY][cropX + oldX][1];
+            temp[y][x][2] = img.pic[cropY + oldY][cropX + oldX][2];
+
+            x++;
+        }
+        y++;
+    }
+    //clean up the old image
+    y = 0;
+    while(y < cropH)
+    {
+    int x = 0;
+    while(x < cropW)
+    {
+        img.pic[cropY+y][cropX+x][0] = 255;
+        img.pic[cropY+y][cropX+x][1] = 255;
+        img.pic[cropY+y][cropX+x][2] = 255;
+        x++;
+    }
+        y++;
+    }
+    y = 0;
+        while(y < newH)
+    {
+    int x = 0;
+    while(x < newW)
+    {
+        if(newY + y >= 0 && newY + y < img.H &&
+           newX + x >= 0 && newX + x < img.W)
+        {
+            img.pic[newY + y][newX + x][0] = temp[y][x][0];
+            img.pic[newY + y][newX + x][1] = temp[y][x][1];
+            img.pic[newY + y][newX + x][2] = temp[y][x][2];
+        }
+
+            x++;
+        }
+        y++;
+    }
+
+    cropX = newX;
+    cropY = newY;
+    cropW = newW;
+    cropH = newH;
+    //memory issues were occuring so had to add this
+    delete[] temp;
+}
     void lineToggle()
     {
         if(lineMode == true){lineMode = false;}
@@ -271,7 +343,7 @@ void crop(Picture& img, int endX, int endY)
 /*
 
 Must implement the following functions. Use your own judgement for deciding arguments and or return type
-stretch
+stretch  DONE
 scale  DONE
 crop  DONE
 border  DONE

@@ -19,15 +19,16 @@ int main() {
     col.currentColour[2] = 0;
     col.cropping = false;
     col.cropped = false;
+    col.cropToggle = false;
 
 
     int y = 0;
     while (y < img.H) {
         int x = 0;
         while (x < img.W) {
-            img.pic[y][x][0] = 30;
-            img.pic[y][x][1] = 120;
-            img.pic[y][x][2] = 220;
+            img.pic[y][x][0] = 255;
+            img.pic[y][x][1] = 255;
+            img.pic[y][x][2] = 255;
             x++;
         }
         y++;
@@ -62,14 +63,18 @@ int main() {
             col.scale();   // turns the paint colour grey
             cout << "Scale: " << col.scalesize << "\n"; 
         }
+        if (is_key_pressed('S') && col.cropped == true) {
+            col.stretch(img);   // turns the paint colour grey
+            cout << "Stretched: \n"; 
+        }
         if (is_key_pressed('M')) {
             col.mirror(img);   // turns the paint colour grey
             cout << "Mirrored Image \n"; 
         }
         if (is_key_pressed('C')) {
-            if(col.cropping == true){col.cropping = false; cout << "Cropping Off \n";}
-            else{
-            col.cropping = true;   // turns the paint colour grey
+            if(col.cropToggle == true){col.cropToggle = false; cout << "Cropping Off \n";}
+            else if (col.cropToggle == false){
+            col.cropToggle = true;   // turns the paint colour grey
             cout << "Cropping ON \n"; 
             }
         }
@@ -79,9 +84,9 @@ int main() {
             while (y < img.H) {
                 int x = 0;
             while (x < img.W) {
-                img.pic[y][x][0] = 30;
-                img.pic[y][x][1] = 120;
-                img.pic[y][x][2] = 220;
+                img.pic[y][x][0] = 255;
+                img.pic[y][x][1] = 255;
+                img.pic[y][x][2] = 255;
                 x++;
             }
             y++;
@@ -93,13 +98,14 @@ int main() {
             Position pos = get_mouse_pos();
             col.lineStartx = pos.x;
             col.lineStarty = pos.y;
-            col.cropping = true;
             oldImg = img;
+            if(col.cropToggle == true){col.cropping = true;}
         }
-        if(!is_mouse_left_pressed() && col.cropping == true)
+        if(!is_mouse_left_down() && col.cropping == true)
         {
             Position pos = get_mouse_pos();
             col.crop(img,pos.x,pos.y);
+            cout << "Cropped Area \n";
         }
 
         // is_mouse_left_down: true in EVERY frame while the button is held and linemode is not true
