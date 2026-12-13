@@ -67,6 +67,10 @@ int main() {
             col.stretch(img);   // turns the paint colour grey
             cout << "Stretched: \n"; 
         }
+        if (is_key_pressed('T') && col.cropped == true) {
+            col.text(img);   // turns the paint colour grey
+            cout << "Text Written \n"; 
+        }
         if (is_key_pressed('M')) {
             col.mirror(img);   // turns the paint colour grey
             cout << "Mirrored Image \n"; 
