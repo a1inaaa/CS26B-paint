@@ -7,10 +7,12 @@ using namespace std;
 
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 Colour col;
+Picture oldImg;
 
 int main() {
     img.W = 400;
     img.H = 300;
+    col.lineMode = false;
     col.currentColour[0] = 255;
     col.currentColour[1] = 255;
     col.currentColour[2] = 0;
@@ -41,15 +43,19 @@ int main() {
         if (is_key_pressed('G')) {
             col.grey();   // turns the paint colour grey
         }
+        if (is_key_pressed('L')) {
+            col.lineToggle();   // turns the paint colour grey
+        }
         // is_mouse_left_pressed: true only in the one frame the button goes down
-        if (is_mouse_left_pressed()) {
+        if (is_mouse_left_pressed() && col.lineMode == true) {
             Position pos = get_mouse_pos();
-            cout << "Clicked at " << pos.x << ", " << pos.y
-                << " after " << get_time() << " seconds\n";
+            col.lineStartx = pos.x;
+            col.lineStarty = pos.y;
+            oldImg = img;
         }
 
-        // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_mouse_left_down()) {
+        // is_mouse_left_down: true in EVERY frame while the button is held and linemode is not true
+        if (is_mouse_left_down() && col.lineMode == false) {
             Position pos = get_mouse_pos();
 
             // 5x5 patch (25 pixels around cursor), clamped to image bounds
@@ -68,6 +74,11 @@ int main() {
                 }
                 dy++;
             }
+        }
+        if (is_mouse_left_down() && col.lineMode == true) {
+            Position pos = get_mouse_pos();
+            img = oldImg;
+            col.line(img, col.lineStartx, col.lineStarty,pos.x, pos.y, col);
         }
     }
 
